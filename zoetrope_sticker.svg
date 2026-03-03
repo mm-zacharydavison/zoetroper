@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100mm" height="100mm" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="wedge-clip-0">
+      <path d="M 100.000,50.000 A 50.0,50.0 0 0,1 96.985,67.101 L 59.397,53.420 A 10,10 0 0,0 60.000,50.000 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-0)">
+    <path d="M 100.000,50.000 L 60.000,50.000 L 59.397,53.420 L 96.985,67.101 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-1">
+      <path d="M 96.985,67.101 A 50.0,50.0 0 0,1 88.302,82.139 L 57.660,56.428 A 10,10 0 0,0 59.397,53.420 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-1)">
+    <path d="M 96.985,67.101 L 59.397,53.420 L 57.660,56.428 L 88.302,82.139 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-2">
+      <path d="M 88.302,82.139 A 50.0,50.0 0 0,1 75.000,93.301 L 55.000,58.660 A 10,10 0 0,0 57.660,56.428 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-2)">
+    <path d="M 88.302,82.139 L 57.660,56.428 L 55.000,58.660 L 75.000,93.301 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-3">
+      <path d="M 75.000,93.301 A 50.0,50.0 0 0,1 58.682,99.240 L 51.736,59.848 A 10,10 0 0,0 55.000,58.660 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-3)">
+    <path d="M 75.000,93.301 L 55.000,58.660 L 51.736,59.848 L 58.682,99.240 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-4">
+      <path d="M 58.682,99.240 A 50.0,50.0 0 0,1 41.318,99.240 L 48.264,59.848 A 10,10 0 0,0 51.736,59.848 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-4)">
+    <path d="M 58.682,99.240 L 51.736,59.848 L 48.264,59.848 L 41.318,99.240 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-5">
+      <path d="M 41.318,99.240 A 50.0,50.0 0 0,1 25.000,93.301 L 45.000,58.660 A 10,10 0 0,0 48.264,59.848 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-5)">
+    <path d="M 41.318,99.240 L 48.264,59.848 L 45.000,58.660 L 25.000,93.301 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-6">
+      <path d="M 25.000,93.301 A 50.0,50.0 0 0,1 11.698,82.139 L 42.340,56.428 A 10,10 0 0,0 45.000,58.660 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-6)">
+    <path d="M 25.000,93.301 L 45.000,58.660 L 42.340,56.428 L 11.698,82.139 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-7">
+      <path d="M 11.698,82.139 A 50.0,50.0 0 0,1 3.015,67.101 L 40.603,53.420 A 10,10 0 0,0 42.340,56.428 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-7)">
+    <path d="M 11.698,82.139 L 42.340,56.428 L 40.603,53.420 L 3.015,67.101 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-8">
+      <path d="M 3.015,67.101 A 50.0,50.0 0 0,1 0.000,50.000 L 40.000,50.000 A 10,10 0 0,0 40.603,53.420 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-8)">
+    <path d="M 3.015,67.101 L 40.603,53.420 L 40.000,50.000 L 0.000,50.000 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-9">
+      <path d="M 0.000,50.000 A 50.0,50.0 0 0,1 3.015,32.899 L 40.603,46.580 A 10,10 0 0,0 40.000,50.000 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-9)">
+    <path d="M 0.000,50.000 L 40.000,50.000 L 40.603,46.580 L 3.015,32.899 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-10">
+      <path d="M 3.015,32.899 A 50.0,50.0 0 0,1 11.698,17.861 L 42.340,43.572 A 10,10 0 0,0 40.603,46.580 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-10)">
+    <path d="M 3.015,32.899 L 40.603,46.580 L 42.340,43.572 L 11.698,17.861 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-11">
+      <path d="M 11.698,17.861 A 50.0,50.0 0 0,1 25.000,6.699 L 45.000,41.340 A 10,10 0 0,0 42.340,43.572 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-11)">
+    <path d="M 11.698,17.861 L 42.340,43.572 L 45.000,41.340 L 25.000,6.699 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-12">
+      <path d="M 25.000,6.699 A 50.0,50.0 0 0,1 41.318,0.760 L 48.264,40.152 A 10,10 0 0,0 45.000,41.340 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-12)">
+    <path d="M 25.000,6.699 L 45.000,41.340 L 48.264,40.152 L 41.318,0.760 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-13">
+      <path d="M 41.318,0.760 A 50.0,50.0 0 0,1 58.682,0.760 L 51.736,40.152 A 10,10 0 0,0 48.264,40.152 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-13)">
+    <path d="M 41.318,0.760 L 48.264,40.152 L 51.736,40.152 L 58.682,0.760 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-14">
+      <path d="M 58.682,0.760 A 50.0,50.0 0 0,1 75.000,6.699 L 55.000,41.340 A 10,10 0 0,0 51.736,40.152 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-14)">
+    <path d="M 58.682,0.760 L 51.736,40.152 L 55.000,41.340 L 75.000,6.699 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-15">
+      <path d="M 75.000,6.699 A 50.0,50.0 0 0,1 88.302,17.861 L 57.660,43.572 A 10,10 0 0,0 55.000,41.340 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-15)">
+    <path d="M 75.000,6.699 L 55.000,41.340 L 57.660,43.572 L 88.302,17.861 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-16">
+      <path d="M 88.302,17.861 A 50.0,50.0 0 0,1 96.985,32.899 L 59.397,46.580 A 10,10 0 0,0 57.660,43.572 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-16)">
+    <path d="M 88.302,17.861 L 57.660,43.572 L 59.397,46.580 L 96.985,32.899 Z" fill="black" stroke="none"/>
+  </g>
+  <defs>
+    <clipPath id="wedge-clip-17">
+      <path d="M 96.985,32.899 A 50.0,50.0 0 0,1 100.000,50.000 L 60.000,50.000 A 10,10 0 0,0 59.397,46.580 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wedge-clip-17)">
+    <path d="M 96.985,32.899 L 59.397,46.580 L 60.000,50.000 L 100.000,50.000 Z" fill="black" stroke="none"/>
+  </g>
+  <circle cx="50.0" cy="50.0" r="50.0" fill="none" stroke="black" stroke-width="0.2"/>
+  <circle cx="50.0" cy="50.0" r="10" fill="white" stroke="black" stroke-width="0.2"/>
+  <line x1="60.000" y1="50.000" x2="100.000" y2="50.000" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="59.397" y1="53.420" x2="96.985" y2="67.101" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="57.660" y1="56.428" x2="88.302" y2="82.139" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="55.000" y1="58.660" x2="75.000" y2="93.301" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="51.736" y1="59.848" x2="58.682" y2="99.240" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="48.264" y1="59.848" x2="41.318" y2="99.240" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="45.000" y1="58.660" x2="25.000" y2="93.301" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="42.340" y1="56.428" x2="11.698" y2="82.139" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="40.603" y1="53.420" x2="3.015" y2="67.101" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="40.000" y1="50.000" x2="0.000" y2="50.000" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="40.603" y1="46.580" x2="3.015" y2="32.899" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="42.340" y1="43.572" x2="11.698" y2="17.861" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="45.000" y1="41.340" x2="25.000" y2="6.699" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="48.264" y1="40.152" x2="41.318" y2="0.760" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="51.736" y1="40.152" x2="58.682" y2="0.760" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="55.000" y1="41.340" x2="75.000" y2="6.699" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="57.660" y1="43.572" x2="88.302" y2="17.861" stroke="#ccc" stroke-width="0.1"/>
+  <line x1="59.397" y1="46.580" x2="96.985" y2="32.899" stroke="#ccc" stroke-width="0.1"/>
+</svg>
