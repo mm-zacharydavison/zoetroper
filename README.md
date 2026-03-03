@@ -2,6 +2,33 @@
 
 A vinyl zoetrope center sticker generator. Takes a short video clip and produces a circular zoetrope animation graphic (SVG, PNG, and optionally an animated GIF preview) designed to be printed as a vinyl record center sticker.
 
+## Example
+
+Source video → generated sticker → animated preview:
+
+<table>
+<tr>
+<td align="center"><strong>Input video</strong></td>
+<td align="center"><strong>Sticker output</strong></td>
+<td align="center"><strong>Animated preview</strong></td>
+</tr>
+<tr>
+<td align="center">
+<video src="Spinning_Barrels_Video_Generation_cropped.mp4" width="240" autoplay loop muted></video>
+</td>
+<td align="center">
+<img src="zoetrope_sticker.png" width="240" alt="Generated zoetrope sticker (PNG)">
+</td>
+<td align="center">
+<img src="zoetrope_sticker_preview.gif" width="240" alt="Animated GIF preview of the spinning sticker">
+</td>
+</tr>
+</table>
+
+Strobe video preview (simulates turntable + strobe on screen):
+
+<video src="zoetrope_sticker_preview.mp4" width="320" autoplay loop muted></video>
+
 ## Requirements
 
 - Python 3.10+
