@@ -70,6 +70,5 @@ def generate_png(
 
     rgba = np.dstack([rgb, alpha])
     img = Image.fromarray(rgba, mode="RGBA")
-    img.info["dpi"] = (dpi, dpi)
 
     return img

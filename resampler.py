@@ -1,10 +1,5 @@
 """Slo-mo resampling: pick one source frame per zoetrope wedge-advance."""
 
-from pathlib import Path
-
-import cv2
-import numpy as np
-
 
 def compute_step(video_fps: float, rpm: float, frames: int) -> float:
     """Source frames between consecutive kept frames (one wedge-advance).
