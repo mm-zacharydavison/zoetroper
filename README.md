@@ -170,3 +170,34 @@ uv run python zoetrope.py low_res_video.mp4 --frames 18 --upscale
 ```bash
 uv run --with pytest pytest tests/ -v
 ```
+
+## Restrobe: digital strobe from a slo-mo
+
+`restrobe.py` does the opposite of the sticker generator: give it a high-fps
+slo-mo of your *already-spinning* sticker on a turntable, and it resamples the
+clip to one frame per wedge-advance. The disc appears frozen and the animation
+plays in place — no physical strobe needed.
+
+```bash
+uv run python restrobe.py slomo.mov --frames 18 --rpm 33.33
+```
+
+It keeps every *n*th source frame where `n = fps / (rpm/60 × frames)` (a
+fractional `n` is accumulated and rounded per pick so error never compounds),
+then writes the kept frames as an MP4 at the true animation rate
+(`rpm/60 × frames`, e.g. 10 fps for 18 frames at 33⅓).
+
+| Option            | Default         | Meaning                       |
+| ----------------- | --------------- | ----------------------------- |
+| `--frames N`      | 18              | Wedges on the disc            |
+| `--rpm R`         | 33.33           | Record speed                  |
+| `--fps F`         | read from file  | Source capture fps override   |
+| `--output-fps F`  | rpm/60 × frames | Playback fps                  |
+| `--output NAME`   | restrobed       | Output prefix → `NAME.mp4`    |
+| `--size PX`       | native          | Downscale longest side        |
+| `--start-frame I` | 0               | Skip lead-in source frames    |
+
+> **iPhone tip:** A slo-mo exported/shared from Photos is often time-stretched
+> to 30 fps with the slowdown baked in. Feed the **original** high-fps capture,
+> or pass the true `--fps`; otherwise the reported fps won't match reality and
+> the lock will drift.
