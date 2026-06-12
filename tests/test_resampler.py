@@ -65,3 +65,43 @@ class TestExtractIndexedFrames:
         frames = extract_indexed_frames(str(slomo_video), [0], size=160)
         h, w = frames[0].shape[:2]
         assert max(h, w) == 160
+
+
+import restrobe
+
+
+class TestRestrobeCLI:
+    def test_dry_run_writes_nothing(self, slomo_video, tmp_dir, capsys):
+        out_prefix = tmp_dir / "restrobed"
+        rc = restrobe.main(
+            [
+                str(slomo_video),
+                "--frames", "10",
+                "--rpm", "60",
+                "--fps", "240",
+                "--output", str(out_prefix),
+                "--dry-run",
+            ]
+        )
+        assert rc == 0
+        assert not (tmp_dir / "restrobed.mp4").exists()
+        captured = capsys.readouterr().out
+        assert "Keeping" in captured
+
+    def test_writes_mp4(self, slomo_video, tmp_dir):
+        out_prefix = tmp_dir / "restrobed"
+        rc = restrobe.main(
+            [
+                str(slomo_video),
+                "--frames", "10",
+                "--rpm", "60",
+                "--fps", "240",
+                "--output", str(out_prefix),
+            ]
+        )
+        assert rc == 0
+        assert (tmp_dir / "restrobed.mp4").exists()
+
+    def test_missing_input_returns_error(self, tmp_dir):
+        rc = restrobe.main([str(tmp_dir / "nope.mp4"), "--fps", "240"])
+        assert rc == 1
