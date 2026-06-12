@@ -125,3 +125,29 @@ class TestRestrobeCLI:
              "--output", str(tmp_dir / "y")]
         )
         assert rc == 1
+
+    def test_playback_smooth_uses_30fps(self, slomo_video, tmp_dir, capsys):
+        # true rate for 10 frames at 60 rpm = 10 fps; smooth forces 30 fps.
+        rc = restrobe.main(
+            [str(slomo_video), "--frames", "10", "--rpm", "60", "--fps", "240",
+             "--playback", "smooth", "--output", str(tmp_dir / "s"), "--dry-run"]
+        )
+        assert rc == 0
+        assert "at 30.00 fps" in capsys.readouterr().out
+
+    def test_playback_true_uses_animation_rate(self, slomo_video, tmp_dir, capsys):
+        rc = restrobe.main(
+            [str(slomo_video), "--frames", "10", "--rpm", "60", "--fps", "240",
+             "--playback", "true", "--output", str(tmp_dir / "t"), "--dry-run"]
+        )
+        assert rc == 0
+        assert "at 10.00 fps" in capsys.readouterr().out
+
+    def test_output_fps_overrides_playback(self, slomo_video, tmp_dir, capsys):
+        rc = restrobe.main(
+            [str(slomo_video), "--frames", "10", "--rpm", "60", "--fps", "240",
+             "--playback", "smooth", "--output-fps", "12",
+             "--output", str(tmp_dir / "o"), "--dry-run"]
+        )
+        assert rc == 0
+        assert "at 12.00 fps" in capsys.readouterr().out

@@ -57,8 +57,20 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Source capture fps override (default: read from file)",
     )
     parser.add_argument(
+        "--playback", choices=["true", "smooth"], default="true",
+        help=(
+            "Playback speed: 'true' plays at the real zoetrope rate "
+            "(rpm/60 x frames, e.g. 10 fps); 'smooth' plays the same frames at "
+            "30 fps — smoother on screen but faster than real speed. "
+            "Overridden by --output-fps. (default: true)"
+        ),
+    )
+    parser.add_argument(
         "--output-fps", type=float, default=None,
-        help="Playback fps (default: true animation rate, rpm/60 x frames)",
+        help=(
+            "Explicit playback fps, overrides --playback "
+            "(default: chosen by --playback)"
+        ),
     )
     parser.add_argument(
         "--output", default="restrobed",
@@ -111,6 +123,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     if args.fps is not None:
         print(f"  Using --fps override: {source_fps:.1f} fps")
+    elif info["fps"] <= 31:
+        print(
+            "  Note: source reports <=30 fps. An iPhone slo-mo exported from "
+            "Photos is often time-stretched to 30 fps with the slowdown baked "
+            "in. If the result drifts, pass --fps with the true capture rate "
+            "(typically 120 or 240).",
+            file=sys.stderr,
+        )
 
     step = compute_step(source_fps, args.rpm, args.frames)
     if step < 1.0:
@@ -125,11 +145,14 @@ def main(argv: list[str] | None = None) -> int:
     indices = compute_indices(
         info["total_frames"], source_fps, args.rpm, args.frames, args.start_frame
     )
-    output_fps = (
-        args.output_fps
-        if args.output_fps is not None
-        else (args.rpm / 60.0) * args.frames
-    )
+    if args.output_fps is not None:
+        output_fps = args.output_fps
+    elif args.playback == "smooth":
+        # Same kept frames, played at a standard 30 fps: smoother on screen but
+        # faster than the real zoetrope speed.
+        output_fps = 30.0
+    else:
+        output_fps = (args.rpm / 60.0) * args.frames
 
     if output_fps <= 0:
         print(
@@ -141,8 +164,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"\nWedge-advance every {step:.2f} source frames")
     print(f"Keeping {len(indices)} frames → {args.output}.mp4 at {output_fps:.2f} fps")
-    if output_fps > 0:
-        print(f"  Output duration: ~{len(indices) / output_fps:.2f}s")
+    print(f"  Output duration: ~{len(indices) / output_fps:.2f}s")
 
     if step < 2.0:
         print(

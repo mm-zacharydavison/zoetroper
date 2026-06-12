@@ -97,7 +97,7 @@ def extract_frames(
         if not ret:
             cap.release()
             raise RuntimeError(f"Failed to read frame at index {idx}")
-        frames.append(_resize_preserve_aspect(frame, size))
+        frames.append(resize_preserve_aspect(frame, size))
 
     cap.release()
 
@@ -115,7 +115,7 @@ def extract_frames(
     return frames
 
 
-def _resize_preserve_aspect(frame: np.ndarray, size: int) -> np.ndarray:
+def resize_preserve_aspect(frame: np.ndarray, size: int) -> np.ndarray:
     """Resize frame so the longest side equals `size`, preserving aspect ratio."""
     h, w = frame.shape[:2]
     if w >= h:

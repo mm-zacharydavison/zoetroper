@@ -5,7 +5,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from extractor import _resize_preserve_aspect
+from extractor import resize_preserve_aspect
 
 
 def compute_step(video_fps: float, rpm: float, frames: int) -> float:
@@ -104,7 +104,7 @@ def extract_indexed_frames(
             cap.release()
             raise RuntimeError(f"Failed to read frame at index {idx}")
         if size is not None:
-            frame = _resize_preserve_aspect(frame, size)
+            frame = resize_preserve_aspect(frame, size)
         frames.append(frame)
 
     cap.release()
