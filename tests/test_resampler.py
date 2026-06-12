@@ -2,6 +2,7 @@
 
 import pytest
 
+import restrobe
 from resampler import compute_indices, compute_step, extract_indexed_frames
 
 
@@ -67,8 +68,6 @@ class TestExtractIndexedFrames:
         assert max(h, w) == 160
 
 
-import restrobe
-
 
 class TestRestrobeCLI:
     def test_dry_run_writes_nothing(self, slomo_video, tmp_dir, capsys):
@@ -104,4 +103,25 @@ class TestRestrobeCLI:
 
     def test_missing_input_returns_error(self, tmp_dir):
         rc = restrobe.main([str(tmp_dir / "nope.mp4"), "--fps", "240"])
+        assert rc == 1
+
+    def test_step_below_one_returns_error(self, slomo_video, tmp_dir):
+        # 10 fps / (1.0 rps * 18 frames) = 0.56 < 1 — step too small.
+        rc = restrobe.main(
+            [
+                str(slomo_video),
+                "--frames", "18",
+                "--rpm", "60",
+                "--fps", "10",
+                "--output", str(tmp_dir / "x"),
+            ]
+        )
+        assert rc == 1
+        assert not (tmp_dir / "x.mp4").exists()
+
+    def test_nonpositive_frames_returns_error(self, slomo_video, tmp_dir):
+        rc = restrobe.main(
+            [str(slomo_video), "--frames", "0", "--fps", "240",
+             "--output", str(tmp_dir / "y")]
+        )
         assert rc == 1

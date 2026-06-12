@@ -90,6 +90,13 @@ def main(argv: list[str] | None = None) -> int:
         format="%(name)s %(levelname)s: %(message)s",
     )
 
+    if args.frames <= 0:
+        print("Error: --frames must be a positive integer.", file=sys.stderr)
+        return 1
+    if args.rpm <= 0:
+        print("Error: --rpm must be positive.", file=sys.stderr)
+        return 1
+
     video_path = Path(args.input_video)
     if not video_path.exists():
         print(f"Error: Video file not found: {args.input_video}", file=sys.stderr)
@@ -123,6 +130,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.output_fps is not None
         else (args.rpm / 60.0) * args.frames
     )
+
+    if output_fps <= 0:
+        print(
+            f"Error: output fps must be positive (got {output_fps:.2f}). "
+            f"Check --rpm, --frames, and --output-fps.",
+            file=sys.stderr,
+        )
+        return 1
 
     print(f"\nWedge-advance every {step:.2f} source frames")
     print(f"Keeping {len(indices)} frames → {args.output}.mp4 at {output_fps:.2f} fps")
