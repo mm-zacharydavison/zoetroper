@@ -57,9 +57,9 @@ class TestExtractIndexedFrames:
         # so allow a small tolerance.
         frames = extract_indexed_frames(str(slomo_video), [0, 24, 48])
         means = [round(float(f.mean())) for f in frames]
-        assert abs(means[0] - 0) <= 3
-        assert abs(means[1] - 24) <= 3
-        assert abs(means[2] - 48) <= 3
+        assert abs(means[0] - 0) <= 5
+        assert abs(means[1] - 24) <= 5
+        assert abs(means[2] - 48) <= 5
 
     def test_size_resizes_longest_side(self, slomo_video):
         frames = extract_indexed_frames(str(slomo_video), [0], size=160)

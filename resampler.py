@@ -5,6 +5,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from extractor import _resize_preserve_aspect
+
 
 def compute_step(video_fps: float, rpm: float, frames: int) -> float:
     """Source frames between consecutive kept frames (one wedge-advance).
@@ -102,19 +104,8 @@ def extract_indexed_frames(
             cap.release()
             raise RuntimeError(f"Failed to read frame at index {idx}")
         if size is not None:
-            frame = _resize_longest(frame, size)
+            frame = _resize_preserve_aspect(frame, size)
         frames.append(frame)
 
     cap.release()
     return frames
-
-
-def _resize_longest(frame: np.ndarray, size: int) -> np.ndarray:
-    """Resize so the longest side equals `size`, preserving aspect ratio."""
-    h, w = frame.shape[:2]
-    if w >= h:
-        new_w, new_h = size, round(h * size / w)
-    else:
-        new_h, new_w = size, round(w * size / h)
-    interp = cv2.INTER_LANCZOS4 if max(new_w, new_h) > max(w, h) else cv2.INTER_AREA
-    return cv2.resize(frame, (new_w, new_h), interpolation=interp)
