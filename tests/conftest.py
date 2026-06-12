@@ -74,3 +74,20 @@ def sample_video(tmp_dir):
 
     writer.release()
     return video_path
+
+
+@pytest.fixture
+def slomo_video(tmp_dir):
+    """A 100-frame test video whose frame index is encoded as brightness.
+
+    Frame i is a solid gray frame with value i, so an extracted frame can be
+    mapped back to its source index by reading any pixel.
+    """
+    video_path = tmp_dir / "slomo.mp4"
+    fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+    writer = cv2.VideoWriter(str(video_path), fourcc, 240, (320, 240))
+    for i in range(100):
+        frame = np.full((240, 320, 3), i, dtype=np.uint8)
+        writer.write(frame)
+    writer.release()
+    return video_path

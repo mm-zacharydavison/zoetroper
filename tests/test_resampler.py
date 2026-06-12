@@ -2,7 +2,7 @@
 
 import pytest
 
-from resampler import compute_indices, compute_step
+from resampler import compute_indices, compute_step, extract_indexed_frames
 
 
 class TestComputeIndices:
@@ -44,3 +44,24 @@ class TestComputeStep:
     def test_fractional_step(self):
         # 100 / (1.0 * 8) = 12.5
         assert compute_step(100, 60, 8) == 12.5
+
+
+class TestExtractIndexedFrames:
+    def test_returns_one_frame_per_index(self, slomo_video):
+        frames = extract_indexed_frames(str(slomo_video), [0, 24, 48])
+        assert len(frames) == 3
+
+    def test_extracts_the_requested_source_frames(self, slomo_video):
+        # Frame index is encoded as brightness, so the mean pixel value of the
+        # extracted frame should be close to the requested index. mp4v is lossy,
+        # so allow a small tolerance.
+        frames = extract_indexed_frames(str(slomo_video), [0, 24, 48])
+        means = [round(float(f.mean())) for f in frames]
+        assert abs(means[0] - 0) <= 3
+        assert abs(means[1] - 24) <= 3
+        assert abs(means[2] - 48) <= 3
+
+    def test_size_resizes_longest_side(self, slomo_video):
+        frames = extract_indexed_frames(str(slomo_video), [0], size=160)
+        h, w = frames[0].shape[:2]
+        assert max(h, w) == 160
