@@ -447,13 +447,13 @@ def main(argv: list[str] | None = None) -> int:
         dpi=args.dpi,
         coverage_mask=coverage,
     )
-    img.save(png_path)
+    img.save(png_path, dpi=(args.dpi, args.dpi))
 
     # Debug stage 6: final PNG copy
     if debug_base is not None:
         stage_dir = debug_base / "6_png"
         stage_dir.mkdir(parents=True, exist_ok=True)
-        img.save(str(stage_dir / "output.png"))
+        img.save(str(stage_dir / "output.png"), dpi=(args.dpi, args.dpi))
 
     output_msg = f"\nOutput: {svg_path}, {png_path} ({args.dpi} DPI)"
 

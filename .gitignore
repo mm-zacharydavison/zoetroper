@@ -1,2 +1,7 @@
 tools/
 __pycache__/
+
+# Large test-input clips and generated restrobe outputs
+*.mov
+restrobed*.mp4
+debug/
